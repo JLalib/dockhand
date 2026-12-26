@@ -1,0 +1,25 @@
+version: 3.8
+services:
+  dockhand:
+    image: ghcr.io/finsys/dockhand:latest
+    container_name: dockhand
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ./data:/app/data
+      - ./stacks:/home/dockhand/.dockhand/stacks
+    environment:
+      - PUID=1001
+      - PGID=1001
+      - TZ=Europe/Madrid
+    healthcheck:
+      test: ["CMD", "curl", "-fs", "http://localhost:3000/"]
+      interval: 30s
+      timeout: 10s
+      start_period: 5s
+      retries: 3
+volumes:
+  data:
+  stacks:
